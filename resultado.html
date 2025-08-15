@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status da Encomenda</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f4f6f8; }
+  h1 { color: #0056b3; }
+  #statusContainer { margin-top: 30px; padding: 20px; background: white; border-radius: 10px;
+    max-width: 500px; margin-left: auto; margin-right: auto; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); }
+  .progressBar { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; position: relative; }
+  .progressLine { position: absolute; top: 25px; left: 10%; width: 80%; height: 5px; background: #ccc; z-index: 0; border-radius: 3px; overflow: hidden; }
+  .progressFill { height: 5px; background: #28a745; width: 50%; }
+  .progressStep { width: 40px; height: 40px; background: #ccc; border-radius: 50%; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; }
+  .completed { background: #28a745; }
+  .active { background: #0056b3; }
+  .statusText { margin-top: 15px; font-weight: bold; color: #333; font-size: 18px; }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<h1>Status do Rastreamento</h1>
+<div id="statusContainer">
+  <h2 id="codigoRastreio">Código: </h2>
+  <div class="progressBar">
+    <div class="progressLine"><div class="progressFill"></div></div>
+    <div class="progressStep completed"><i class="fas fa-box"></i></div>
+    <div class="progressStep active"><i class="fas fa-truck-loading"></i></div>
+  </div>
+  <div class="statusText">
+    Encomenda registrada em 14/08 às 17:40<br>
+    No centro de distribuição – entrega prevista para 19/08
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const codigo = params.get('codigo') || 'Não informado';
+document.getElementById('codigoRastreio').textContent = 'Código: ' + codigo;
+</script>
+</body>
+</html>
